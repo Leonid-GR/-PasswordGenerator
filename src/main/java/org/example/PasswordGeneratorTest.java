@@ -60,4 +60,9 @@ public class PasswordGeneratorTest {
         String password = generator.generatePassword(20);
         assertEquals(20, password.length());
     }
+    @Test
+    public void testPasswordIsString() {
+        String password = generator.generatePassword(12);
+        assertNotNull(password);
+    }
 }
