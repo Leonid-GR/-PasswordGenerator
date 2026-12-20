@@ -45,4 +45,9 @@ public class PasswordGeneratorTest {
         String password = generator.generatePassword(1);
         assertEquals(1, password.length());
     }
+    @Test
+    public void testLongPassword() {
+        String password = generator.generatePassword(100);
+        assertEquals(100, password.length());
+    }
 }
