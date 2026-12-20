@@ -55,4 +55,9 @@ public class PasswordGeneratorTest {
         String password = generator.generatePassword(0);
         assertEquals(0, password.length());
     }
+    @Test
+    public void testSecondPasswordGeneration() {
+        String password = generator.generatePassword(20);
+        assertEquals(20, password.length());
+    }
 }
