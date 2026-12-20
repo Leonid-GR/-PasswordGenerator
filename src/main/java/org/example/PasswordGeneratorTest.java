@@ -26,4 +26,12 @@ public class PasswordGeneratorTest {
 
         assertNotEquals(password1, password2);
     }
+    @Test
+    public void testPasswordIsNotEmpty() {
+        PasswordGenerator generator = new PasswordGenerator();
+
+        String password = generator.generatePassword(8);
+
+        assertFalse(password.isEmpty());
+    }
 }
