@@ -34,4 +34,14 @@ public class PasswordGeneratorTest {
 
         assertFalse(password.isEmpty());
     }
+    @Test
+    public void testPasswordContainsAllowedSymbols() {
+        PasswordGenerator generator = new PasswordGenerator();
+        String password = generator.generatePassword(15);
+        String symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+
+        for (int i = 0; i < password.length(); i++) {
+            assertTrue(symbols.contains(String.valueOf(password.charAt(i))));
+        }
+    }
 }
