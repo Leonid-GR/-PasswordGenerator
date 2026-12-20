@@ -1,7 +1,6 @@
-package org.example;
-
+import org.example.PasswordGenerator;
 import org.junit.jupiter.api.Test;
-import
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PasswordGeneratorTest {
