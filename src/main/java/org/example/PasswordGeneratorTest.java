@@ -5,11 +5,11 @@ import
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PasswordGeneratorTest {
+    PasswordGenerator generator = new PasswordGenerator();
+
 
     @Test
     public void testPasswordLength() {
-
-        PasswordGenerator generator = new PasswordGenerator();
 
         String password = generator.generatePassword(10);
 
@@ -19,8 +19,6 @@ public class PasswordGeneratorTest {
     @Test
     public void testDifferentPasswords() {
 
-        PasswordGenerator generator = new PasswordGenerator();
-
         String password1 = generator.generatePassword(20);
         String password2 = generator.generatePassword(20);
 
@@ -28,7 +26,6 @@ public class PasswordGeneratorTest {
     }
     @Test
     public void testPasswordIsNotEmpty() {
-        PasswordGenerator generator = new PasswordGenerator();
 
         String password = generator.generatePassword(8);
 
@@ -36,12 +33,16 @@ public class PasswordGeneratorTest {
     }
     @Test
     public void testPasswordContainsAllowedSymbols() {
-        PasswordGenerator generator = new PasswordGenerator();
         String password = generator.generatePassword(15);
         String symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
 
         for (int i = 0; i < password.length(); i++) {
             assertTrue(symbols.contains(String.valueOf(password.charAt(i))));
         }
+    }
+    @Test
+    public void testShortPassword() {
+        String password = generator.generatePassword(1);
+        assertEquals(1, password.length());
     }
 }
